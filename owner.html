@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +7,7 @@
 <title>MODVERSE HOST | OWNER</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090b13;color:white;font-family:Arial,sans-serif}
+body{display:none;margin:0;background:#090b13;color:white;font-family:Arial,sans-serif}
 header{padding:22px;background:#151525;border-bottom:1px solid #8b5cf6}
 header h2{margin:0;color:#a78bfa}
 main{max-width:900px;margin:auto;padding:22px}
@@ -82,23 +83,69 @@ button{padding:12px 18px;background:#8b5cf6;color:white;border:0;border-radius:8
 </section>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let count=0;
-function createServer(){
-const name=document.getElementById("serverName").value.trim();
-const ram=document.getElementById("ram").value;
-const version=document.getElementById("version").value;
-if(!name){
-document.getElementById("message").textContent="Enter server name first.";
-return;
+const SUPABASE_URL =
+"https://jjvpxarmuhqpagkiumso.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_9s8oNoFrdAdlA7RtPAVA0g_VcCHXpVN";
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function checkOwner() {
+  const { data: sessionData, error: sessionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionError || !sessionData.session) {
+    window.location.replace("login.html");
+    return;
+  }
+
+  const user = sessionData.session.user;
+
+  const { data: ownerRecord, error: ownerError } =
+    await supabaseClient
+      .from("owner_access")
+      .select("is_owner")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+  if (ownerError || !ownerRecord || ownerRecord.is_owner !== true) {
+    await supabaseClient.auth.signOut();
+    window.location.replace("login.html");
+    return;
+  }
+
+  document.body.style.display = "block";
 }
-count++;
-document.getElementById("count").textContent=count;
-const item=document.createElement("p");
-item.textContent=name+" | "+ram+" | Minecraft "+version;
-document.getElementById("servers").appendChild(item);
-document.getElementById("message").textContent="Demo request created!";
-document.getElementById("serverName").value="";
+
+checkOwner();
+
+let count=0;
+
+function createServer(){
+  const name=document.getElementById("serverName").value.trim();
+  const ram=document.getElementById("ram").value;
+  const version=document.getElementById("version").value;
+
+  if(!name){
+    document.getElementById("message").textContent="Enter server name first.";
+    return;
+  }
+
+  count++;
+  document.getElementById("count").textContent=count;
+
+  const item=document.createElement("p");
+  item.textContent=name+" | "+ram+" | Minecraft "+version;
+  document.getElementById("servers").appendChild(item);
+
+  document.getElementById("message").textContent="Demo request created!";
+  document.getElementById("serverName").value="";
 }
 </script>
 </body>
