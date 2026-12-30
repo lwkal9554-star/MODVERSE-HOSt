@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MODVERSE HOST | OWNER</title>
+
 <style>
 *{box-sizing:border-box}
 body{display:none;margin:0;background:#090b13;color:white;font-family:Arial,sans-serif}
@@ -18,21 +18,25 @@ h2{color:#a78bfa}
 .stat{background:#252642;padding:18px;border-radius:10px}
 .stat strong{display:block;font-size:25px;margin-top:8px}
 input,select{width:100%;padding:13px;margin:10px 0;background:#0b1020;color:white;border:1px solid #555;border-radius:8px}
-button{padding:12px 18px;background:#8b5cf6;color:white;border:0;border-radius:8px;font-weight:bold}
+button{padding:12px 18px;background:#8b5cf6;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
 .note{color:#fbbf24;font-size:13px}
+.request{padding:12px;margin:10px 0;background:#252642;border-radius:8px}
 </style>
 </head>
+
 <body>
+
 <header>
 <h2>MODVERSE HOST</h2>
 <p>OWNER CONTROL PANEL</p>
 </header>
+
 <main>
 <h1>Owner Dashboard</h1>
 <p>Welcome to MODVERSE HOST administration.</p>
 
 <div class="stats">
-<div class="stat">Servers<strong id="count">0</strong></div>
+<div class="stat">Requests<strong id="count">0</strong></div>
 <div class="stat">RAM Plans<strong>5</strong></div>
 <div class="stat">Status<strong>DEMO</strong></div>
 </div>
@@ -48,8 +52,10 @@ button{padding:12px 18px;background:#8b5cf6;color:white;border:0;border-radius:8
 
 <section class="card">
 <h2>Create Server Request</h2>
+
 <label>Server Name</label>
 <input id="serverName" placeholder="Enter server name">
+
 <label>Minecraft Version</label>
 <select id="version">
 <option>1.21.11</option>
@@ -57,6 +63,7 @@ button{padding:12px 18px;background:#8b5cf6;color:white;border:0;border-radius:8
 <option>1.21.8</option>
 <option>1.20.6</option>
 </select>
+
 <label>RAM</label>
 <select id="ram">
 <option>6GB</option>
@@ -65,14 +72,18 @@ button{padding:12px 18px;background:#8b5cf6;color:white;border:0;border-radius:8
 <option>24GB</option>
 <option>30GB</option>
 </select>
-<button onclick="createServer()">Create Demo Request</button>
+
+<button id="createButton" onclick="createServer()">
+Create Server Request
+</button>
+
 <p id="message"></p>
 <p class="note">Demo only: no real server or RAM is provisioned.</p>
 </section>
 
 <section class="card">
-<h2>My Server Requests</h2>
-<div id="servers">No requests yet.</div>
+<h2>Saved Server Requests</h2>
+<div id="servers">Loading requests...</div>
 </section>
 
 <section class="card">
@@ -84,6 +95,7 @@ button{padding:12px 18px;background:#8b5cf6;color:white;border:0;border-radius:8
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const SUPABASE_URL =
 "https://jjvpxarmuhqpagkiumso.supabase.co";
@@ -96,57 +108,123 @@ const supabaseClient = supabase.createClient(
   SUPABASE_KEY
 );
 
+let currentUser = null;
+
 async function checkOwner() {
-  const { data: sessionData, error: sessionError } =
+  const { data, error } =
     await supabaseClient.auth.getSession();
 
-  if (sessionError || !sessionData.session) {
+  if (error || !data.session) {
     window.location.replace("login.html");
     return;
   }
 
-  const user = sessionData.session.user;
+  currentUser = data.session.user;
 
   const { data: ownerRecord, error: ownerError } =
     await supabaseClient
       .from("owner_access")
       .select("is_owner")
-      .eq("user_id", user.id)
+      .eq("user_id", currentUser.id)
       .maybeSingle();
 
-  if (ownerError || !ownerRecord || ownerRecord.is_owner !== true) {
+  if (ownerError || !ownerRecord ||
+      ownerRecord.is_owner !== true) {
     await supabaseClient.auth.signOut();
     window.location.replace("login.html");
     return;
   }
 
   document.body.style.display = "block";
+  await loadRequests();
 }
 
-checkOwner();
+async function loadRequests() {
+  const container = document.getElementById("servers");
 
-let count=0;
+  container.textContent = "Loading...";
 
-function createServer(){
-  const name=document.getElementById("serverName").value.trim();
-  const ram=document.getElementById("ram").value;
-  const version=document.getElementById("version").value;
+  const { data, error } = await supabaseClient
+    .from("server_requests")
+    .select("*")
+    .order("created_at", { ascending: false });
 
-  if(!name){
-    document.getElementById("message").textContent="Enter server name first.";
+  if (error) {
+    container.textContent = "Error loading requests: " + error.message;
     return;
   }
 
-  count++;
-  document.getElementById("count").textContent=count;
+  document.getElementById("count").textContent = data.length;
 
-  const item=document.createElement("p");
-  item.textContent=name+" | "+ram+" | Minecraft "+version;
-  document.getElementById("servers").appendChild(item);
+  container.textContent = "";
 
-  document.getElementById("message").textContent="Demo request created!";
-  document.getElementById("serverName").value="";
+  if (data.length === 0) {
+    container.textContent = "No requests yet.";
+    return;
+  }
+
+  data.forEach(request => {
+    const item = document.createElement("div");
+    item.className = "request";
+
+    const name = document.createElement("p");
+    name.textContent = "Server: " + request.server_name;
+
+    const ram = document.createElement("p");
+    ram.textContent = "RAM: " + request.ram_plan;
+
+    const version = document.createElement("p");
+    version.textContent =
+      "Minecraft: " + request.minecraft_version;
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + request.status;
+
+    item.append(name, ram, version, status);
+    container.appendChild(item);
+  });
 }
+
+async function createServer() {
+  const name = document.getElementById("serverName").value.trim();
+  const ram = document.getElementById("ram").value;
+  const version = document.getElementById("version").value;
+  const message = document.getElementById("message");
+  const button = document.getElementById("createButton");
+
+  if (!name) {
+    message.textContent = "Enter server name first.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Saving request...";
+
+  const { error } = await supabaseClient
+    .from("server_requests")
+    .insert({
+      player_name: currentUser.email || "Owner",
+      server_name: name,
+      ram_plan: ram,
+      minecraft_version: version
+    });
+
+  button.disabled = false;
+
+  if (error) {
+    message.textContent = "Error: " + error.message;
+    return;
+  }
+
+  message.textContent = "Request saved successfully!";
+
+  document.getElementById("serverName").value = "";
+
+  await loadRequests();
+}
+
+checkOwner();
 </script>
+
 </body>
 </html>
