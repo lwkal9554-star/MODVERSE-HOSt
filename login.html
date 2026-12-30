@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,59 +8,77 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- min-height:100vh;
- display:flex;
- justify-content:center;
- align-items:center;
- background:#070c17;
- font-family:Arial,sans-serif;
- color:white;
+ margin:0;min-height:100vh;display:flex;
+ justify-content:center;align-items:center;
+ background:#070c17;font-family:Arial;color:white
 }
 .login{
- width:90%;
- max-width:390px;
- padding:32px;
- background:#111c30;
- border:1px solid #24456c;
- border-radius:18px;
- text-align:center;
- box-shadow:0 0 30px #087bff22;
+ width:90%;max-width:390px;padding:32px;
+ background:#111c30;border:1px solid #24456c;
+ border-radius:18px;text-align:center
 }
-h1{color:#39aaff;font-size:27px}
-p{color:#a9bad0}
+h1{color:#39aaff}
+input,button{
+ width:100%;padding:15px;margin:10px 0;
+ border-radius:9px
+}
 input{
- width:100%;
- padding:15px;
- margin:10px 0;
  border:1px solid #344866;
- border-radius:9px;
- background:#091322;
- color:white;
+ background:#091322;color:white
 }
 button{
- width:100%;
- padding:15px;
- margin-top:15px;
- border:0;
- border-radius:9px;
- background:#168cff;
- color:white;
- font-weight:bold;
+ border:0;background:#168cff;color:white;
+ font-weight:bold;cursor:pointer
 }
-.note{font-size:12px;color:#ffcf70}
+#message{color:#ffcf70;font-size:13px}
 </style>
 </head>
 <body>
 <div class="login">
 <h1>MODVERSE HOST</h1>
 <p>OWNER LOGIN</p>
-<form onsubmit="event.preventDefault();alert('Secure authentication will be connected next.');">
-<input type="email" placeholder="Owner Email" required>
-<input type="password" placeholder="Password" required>
+
+<form id="loginForm">
+<input id="email" type="email"
+placeholder="Owner Email" required>
+<input id="password" type="password"
+placeholder="Password" required>
 <button type="submit">LOGIN</button>
 </form>
-<p class="note">OWNER ACCESS</p>
+<p id="message"></p>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL =
+"https://jjvpxarmuhqpagkiumso.supabase.co";
+
+const SUPABASE_KEY = "PUT_YOUR_PUBLISHABLE_KEY_HERE";
+
+const supabaseClient = supabase.createClient(
+SUPABASE_URL, SUPABASE_KEY
+);
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(e){
+ e.preventDefault();
+
+ const message = document.getElementById("message");
+ message.textContent = "Logging in...";
+
+ const {data,error} = await supabaseClient.auth
+ .signInWithPassword({
+  email: document.getElementById("email").value,
+  password: document.getElementById("password").value
+ });
+
+ if(error){
+  message.textContent = error.message;
+  return;
+ }
+
+ window.location.href = "owner.html";
+});
+</script>
 </body>
 </html>
