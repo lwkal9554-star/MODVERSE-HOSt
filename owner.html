@@ -180,7 +180,16 @@ async function loadRequests() {
     const status = document.createElement("p");
     status.textContent = "Status: " + request.status;
 
-    item.append(name, ram, version, status);
+    const approve = document.createElement("button");
+approve.textContent = "Approve";
+approve.onclick = () => updateStatus(request.id, "approved");
+
+const reject = document.createElement("button");
+reject.textContent = "Reject";
+reject.style.marginLeft = "10px";
+reject.onclick = () => updateStatus(request.id, "rejected");
+
+item.append(name, ram, version, status, approve, reject);
     container.appendChild(item);
   });
 }
