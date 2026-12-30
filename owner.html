@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MODVERSE HOST | OWNER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b13;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#151525;border-bottom:1px solid #8b5cf6}
+header h2{margin:0;color:#a78bfa}
+main{max-width:900px;margin:auto;padding:22px}
+.card{background:#171a2b;border:1px solid #34304c;border-radius:14px;padding:20px;margin:18px 0}
+h1{color:#c4b5fd}
+h2{color:#a78bfa}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{background:#252642;padding:18px;border-radius:10px}
+.stat strong{display:block;font-size:25px;margin-top:8px}
+input,select{width:100%;padding:13px;margin:10px 0;background:#0b1020;color:white;border:1px solid #555;border-radius:8px}
+button{padding:12px 18px;background:#8b5cf6;color:white;border:0;border-radius:8px;font-weight:bold}
+.note{color:#fbbf24;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h2>MODVERSE HOST</h2>
+<p>OWNER CONTROL PANEL</p>
+</header>
+<main>
+<h1>Owner Dashboard</h1>
+<p>Welcome to MODVERSE HOST administration.</p>
+
+<div class="stats">
+<div class="stat">Servers<strong id="count">0</strong></div>
+<div class="stat">RAM Plans<strong>5</strong></div>
+<div class="stat">Status<strong>DEMO</strong></div>
+</div>
+
+<section class="card">
+<h2>RAM Plans</h2>
+<p>Starter — 6GB</p>
+<p>Pro — 10GB</p>
+<p>Advanced — 16GB</p>
+<p>Premium — 24GB</p>
+<p>Ultimate — 30GB</p>
+</section>
+
+<section class="card">
+<h2>Create Server Request</h2>
+<label>Server Name</label>
+<input id="serverName" placeholder="Enter server name">
+<label>Minecraft Version</label>
+<select id="version">
+<option>1.21.11</option>
+<option>1.21.10</option>
+<option>1.21.8</option>
+<option>1.20.6</option>
+</select>
+<label>RAM</label>
+<select id="ram">
+<option>6GB</option>
+<option>10GB</option>
+<option>16GB</option>
+<option>24GB</option>
+<option>30GB</option>
+</select>
+<button onclick="createServer()">Create Demo Request</button>
+<p id="message"></p>
+<p class="note">Demo only: no real server or RAM is provisioned.</p>
+</section>
+
+<section class="card">
+<h2>My Server Requests</h2>
+<div id="servers">No requests yet.</div>
+</section>
+
+<section class="card">
+<h2>Administration</h2>
+<p>User Management — Coming Soon</p>
+<p>Server Management — Coming Soon</p>
+<p>Billing Management — Coming Soon</p>
+</section>
+</main>
+
+<script>
+let count=0;
+function createServer(){
+const name=document.getElementById("serverName").value.trim();
+const ram=document.getElementById("ram").value;
+const version=document.getElementById("version").value;
+if(!name){
+document.getElementById("message").textContent="Enter server name first.";
+return;
+}
+count++;
+document.getElementById("count").textContent=count;
+const item=document.createElement("p");
+item.textContent=name+" | "+ram+" | Minecraft "+version;
+document.getElementById("servers").appendChild(item);
+document.getElementById("message").textContent="Demo request created!";
+document.getElementById("serverName").value="";
+}
+</script>
+</body>
+</html>
