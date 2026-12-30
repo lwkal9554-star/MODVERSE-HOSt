@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MODVERSE HOST</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0b0d14;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #25283a;
+}
+.logo{font-size:23px;font-weight:bold;color:#9b83ff}
+nav a{color:#bbb;text-decoration:none;margin-left:18px}
+.hero{text-align:center;padding:85px 15px}
+.hero h1{font-size:44px;margin-bottom:12px}
+.hero h1 span{color:#987bff}
+.hero p{color:#aaa;line-height:1.8}
+.btn{
+ display:inline-block;
+ background:#7655e9;
+ color:white;
+ padding:14px 25px;
+ border-radius:9px;
+ text-decoration:none;
+ margin-top:18px;
+}
+.container{max-width:1000px;margin:auto;padding:25px}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.card{
+ background:#151927;
+ border:1px solid #292d42;
+ padding:25px;
+ border-radius:15px;
+}
+.card h2{color:#a48cff}
+.card p{color:#aaa}
+footer{text-align:center;padding:35px;color:#777}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MODVERSE HOST</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#servers">Servers</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Your World. <span>Your Rules.</span></h1>
+<p>
+Welcome to MODVERSE Minecraft Hosting.<br>
+Build your world. Create your adventure.
+</p>
+<a class="btn" href="#servers">Explore Hosting</a>
+</section>
+
+<div class="container" id="servers">
+<h2>Our Hosting Plans</h2>
+<div class="cards">
+
+<div class="card">
+<h2>Starter</h2>
+<p>2 GB RAM</p>
+<p>Paper Minecraft</p>
+</div>
+
+<div class="card">
+<h2>Pro</h2>
+<p>6 GB RAM</p>
+<p>Paper & Plugins</p>
+</div>
+
+<div class="card">
+<h2>Ultimate</h2>
+<p>10 GB RAM</p>
+<p>Up to 100 Players (target)</p>
+</div>
+
+</div>
+</div>
+
+<div class="container" id="about">
+<div class="card">
+<h2>About MODVERSE</h2>
+<p>
+MODVERSE is a Minecraft hosting project
+built for players and communities.
+</p>
+<p>Server management and hosting services are coming soon.</p>
+</div>
+</div>
+
+<footer>
+© 2026 MODVERSE HOST. All rights reserved.
+</footer>
+
+</body>
+</html>
