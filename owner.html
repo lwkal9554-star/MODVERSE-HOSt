@@ -231,7 +231,20 @@ async function createServer() {
 
   await loadRequests();
 }
+async function updateStatus(requestId, newStatus) {
+  const { error } = await supabaseClient
+    .from("server_requests")
+    .update({ status: newStatus })
+    .eq("id", requestId);
 
+  if (error) {
+    alert("Update failed: " + error.message);
+    return;
+  }
+
+  alert("Request status updated!");
+  await loadRequests();
+}
 checkOwner();
 </script>
 
