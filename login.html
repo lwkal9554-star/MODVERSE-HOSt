@@ -53,32 +53,55 @@ placeholder="Password" required>
 const SUPABASE_URL =
 "https://jjvpxarmuhqpagkiumso.supabase.co";
 
-const SUPABASE_KEY = "sb_publishable_9s8oNoFrdAdlA7RtPAVA0g_VcCHXpVN";
+const SUPABASE_KEY =
+"sb_publishable_9s8oNoFrdAdlA7RtPAVA0g_VcCHXpVN";
 
 const supabaseClient = supabase.createClient(
-SUPABASE_URL, SUPABASE_KEY
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
 
 document.getElementById("loginForm")
-.addEventListener("submit", async function(e){
- e.preventDefault();
+.addEventListener("submit", async function(e) {
+  e.preventDefault();
 
- const message = document.getElementById("message");
- message.textContent = "Logging in...";
+  const message = document.getElementById("message");
+  message.textContent = "Checking account...";
 
- const {data,error} = await supabaseClient.auth
- .signInWithPassword({
-  email: document.getElementById("email").value,
-  password: document.getElementById("password").value
- });
+  const { data, error } = await supabaseClient.auth
+    .signInWithPassword({
+      email: document.getElementById("email").value,
+      password: document.getElementById("password").value
+    });
 
- if(error){
-  message.textContent = error.message;
-  return;
- }
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
 
- window.location.href = "owner.html";
+  const { data: ownerRecord, error: ownerError } =
+    await supabaseClient
+      .from("owner_access")
+      .select("is_owner")
+      .eq("user_id", data.user.id)
+      .maybeSingle();
+
+  if (ownerError) {
+    await supabaseClient.auth.signOut();
+    message.textContent = "Could not verify owner access.";
+    return;
+  }
+
+  if (!ownerRecord || ownerRecord.is_owner !== true) {
+    await supabaseClient.auth.signOut();
+    message.textContent = "Access denied: Not an owner.";
+    return;
+  }
+
+  message.textContent = "Owner verified!";
+  window.location.href = "owner.html";
 });
 </script>
 </body>
 </html>
+
