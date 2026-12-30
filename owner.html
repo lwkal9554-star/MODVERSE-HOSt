@@ -6,92 +6,193 @@
 <title>MODVERSE HOST | OWNER</title>
 
 <style>
-*{box-sizing:border-box}
-body{display:none;margin:0;background:#090b13;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#151525;border-bottom:1px solid #8b5cf6}
-header h2{margin:0;color:#a78bfa}
-main{max-width:900px;margin:auto;padding:22px}
-.card{background:#171a2b;border:1px solid #34304c;border-radius:14px;padding:20px;margin:18px 0}
-h1{color:#c4b5fd}
-h2{color:#a78bfa}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-.stat{background:#252642;padding:18px;border-radius:10px}
-.stat strong{display:block;font-size:25px;margin-top:8px}
-input,select{width:100%;padding:13px;margin:10px 0;background:#0b1020;color:white;border:1px solid #555;border-radius:8px}
-button{padding:12px 18px;background:#8b5cf6;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
-.note{color:#fbbf24;font-size:13px}
-.request{padding:12px;margin:10px 0;background:#252642;border-radius:8px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: none;
+  margin: 0;
+  background: #090b13;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  background: #151525;
+  border-bottom: 1px solid #8b5cf6;
+}
+
+header h2 {
+  margin: 0;
+  color: #a78bfa;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 22px;
+}
+
+.card {
+  background: #171a2b;
+  border: 1px solid #34304c;
+  border-radius: 14px;
+  padding: 20px;
+  margin: 18px 0;
+}
+
+h1 { color: #c4b5fd; }
+h2 { color: #a78bfa; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.stat {
+  background: #252642;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 25px;
+  margin-top: 8px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  background: #0b1020;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 8px;
+}
+
+button {
+  padding: 12px 18px;
+  background: #8b5cf6;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.reject {
+  background: #dc4545;
+}
+
+.note {
+  color: #fbbf24;
+  font-size: 13px;
+}
+
+.request {
+  padding: 14px;
+  margin: 10px 0;
+  background: #252642;
+  border-radius: 8px;
+}
+
+.status {
+  color: #a78bfa;
+  font-weight: bold;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h2>MODVERSE HOST</h2>
-<p>OWNER CONTROL PANEL</p>
+  <h2>MODVERSE HOST</h2>
+  <p>OWNER CONTROL PANEL</p>
 </header>
 
 <main>
+
 <h1>Owner Dashboard</h1>
 <p>Welcome to MODVERSE HOST administration.</p>
 
 <div class="stats">
-<div class="stat">Requests<strong id="count">0</strong></div>
-<div class="stat">RAM Plans<strong>5</strong></div>
-<div class="stat">Status<strong>DEMO</strong></div>
+  <div class="stat">
+    Requests
+    <strong id="count">0</strong>
+  </div>
+
+  <div class="stat">
+    RAM Plans
+    <strong>5</strong>
+  </div>
+
+  <div class="stat">
+    Status
+    <strong>DEMO</strong>
+  </div>
 </div>
 
 <section class="card">
-<h2>RAM Plans</h2>
-<p>Starter — 6GB</p>
-<p>Pro — 10GB</p>
-<p>Advanced — 16GB</p>
-<p>Premium — 24GB</p>
-<p>Ultimate — 30GB</p>
+  <h2>RAM Plans</h2>
+  <p>Starter — 6GB</p>
+  <p>Pro — 10GB</p>
+  <p>Advanced — 16GB</p>
+  <p>Premium — 24GB</p>
+  <p>Ultimate — 30GB</p>
 </section>
 
 <section class="card">
-<h2>Create Server Request</h2>
+  <h2>Create Server Request</h2>
 
-<label>Server Name</label>
-<input id="serverName" placeholder="Enter server name">
+  <label>Server Name</label>
+  <input id="serverName" placeholder="Enter server name">
 
-<label>Minecraft Version</label>
-<select id="version">
-<option>1.21.11</option>
-<option>1.21.10</option>
-<option>1.21.8</option>
-<option>1.20.6</option>
-</select>
+  <label>Minecraft Version</label>
+  <select id="version">
+    <option>1.21.11</option>
+    <option>1.21.10</option>
+    <option>1.21.8</option>
+    <option>1.20.6</option>
+  </select>
 
-<label>RAM</label>
-<select id="ram">
-<option>6GB</option>
-<option>10GB</option>
-<option>16GB</option>
-<option>24GB</option>
-<option>30GB</option>
-</select>
+  <label>RAM</label>
+  <select id="ram">
+    <option>6GB</option>
+    <option>10GB</option>
+    <option>16GB</option>
+    <option>24GB</option>
+    <option>30GB</option>
+  </select>
 
-<button id="createButton" onclick="createServer()">
-Create Server Request
-</button>
+  <button id="createButton" onclick="createServer()">
+    Create Server Request
+  </button>
 
-<p id="message"></p>
-<p class="note">Demo only: no real server or RAM is provisioned.</p>
+  <p id="message"></p>
+  <p class="note">Demo only: no real server or RAM is provisioned.</p>
 </section>
 
 <section class="card">
-<h2>Saved Server Requests</h2>
-<div id="servers">Loading requests...</div>
+  <h2>Saved Server Requests</h2>
+  <div id="servers">Loading requests...</div>
 </section>
 
 <section class="card">
-<h2>Administration</h2>
-<p>User Management — Coming Soon</p>
-<p>Server Management — Coming Soon</p>
-<p>Billing Management — Coming Soon</p>
+  <h2>Administration</h2>
+  <p>User Management — Coming Soon</p>
+  <p>Server Management — Coming Soon</p>
+  <p>Billing Management — Coming Soon</p>
 </section>
+
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -128,8 +229,11 @@ async function checkOwner() {
       .eq("user_id", currentUser.id)
       .maybeSingle();
 
-  if (ownerError || !ownerRecord ||
-      ownerRecord.is_owner !== true) {
+  if (
+    ownerError ||
+    !ownerRecord ||
+    ownerRecord.is_owner !== true
+  ) {
     await supabaseClient.auth.signOut();
     window.location.replace("login.html");
     return;
@@ -150,7 +254,8 @@ async function loadRequests() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    container.textContent = "Error loading requests: " + error.message;
+    container.textContent =
+      "Error loading requests: " + error.message;
     return;
   }
 
@@ -178,24 +283,35 @@ async function loadRequests() {
       "Minecraft: " + request.minecraft_version;
 
     const status = document.createElement("p");
+    status.className = "status";
     status.textContent = "Status: " + request.status;
 
-    const approve = document.createElement("button");
-approve.textContent = "Approve";
-approve.onclick = () => updateStatus(request.id, "approved");
+    item.append(name, ram, version, status);
 
-const reject = document.createElement("button");
-reject.textContent = "Reject";
-reject.style.marginLeft = "10px";
-reject.onclick = () => updateStatus(request.id, "rejected");
+    if (request.status === "pending") {
+      const approve = document.createElement("button");
+      approve.textContent = "Approve";
+      approve.onclick = () =>
+        updateStatus(request.id, "approved");
 
-item.append(name, ram, version, status, approve, reject);
+      const reject = document.createElement("button");
+      reject.textContent = "Reject";
+      reject.className = "reject";
+      reject.style.marginLeft = "10px";
+      reject.onclick = () =>
+        updateStatus(request.id, "rejected");
+
+      item.append(approve, reject);
+    }
+
     container.appendChild(item);
   });
 }
 
 async function createServer() {
-  const name = document.getElementById("serverName").value.trim();
+  const name =
+    document.getElementById("serverName").value.trim();
+
   const ram = document.getElementById("ram").value;
   const version = document.getElementById("version").value;
   const message = document.getElementById("message");
@@ -226,11 +342,11 @@ async function createServer() {
   }
 
   message.textContent = "Request saved successfully!";
-
   document.getElementById("serverName").value = "";
 
   await loadRequests();
 }
+
 async function updateStatus(requestId, newStatus) {
   const { error } = await supabaseClient
     .from("server_requests")
@@ -245,6 +361,7 @@ async function updateStatus(requestId, newStatus) {
   alert("Request status updated!");
   await loadRequests();
 }
+
 checkOwner();
 </script>
 
