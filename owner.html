@@ -4,11 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MODVERSE HOST | OWNER</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   display: none;
@@ -24,10 +21,7 @@ header {
   border-bottom: 1px solid #8b5cf6;
 }
 
-header h2 {
-  margin: 0;
-  color: #a78bfa;
-}
+header h2 { margin: 0; color: #a78bfa; }
 
 main {
   max-width: 900px;
@@ -89,9 +83,7 @@ button:disabled {
   cursor: not-allowed;
 }
 
-.reject {
-  background: #dc4545;
-}
+.reject { background: #dc4545; }
 
 .note {
   color: #fbbf24;
@@ -113,32 +105,20 @@ button:disabled {
 </head>
 
 <body>
-
 <header>
   <h2>MODVERSE HOST</h2>
   <p>OWNER CONTROL PANEL</p>
+  <button onclick="logout()">Logout</button>
 </header>
 
 <main>
-
 <h1>Owner Dashboard</h1>
 <p>Welcome to MODVERSE HOST administration.</p>
 
 <div class="stats">
-  <div class="stat">
-    Requests
-    <strong id="count">0</strong>
-  </div>
-
-  <div class="stat">
-    RAM Plans
-    <strong>5</strong>
-  </div>
-
-  <div class="stat">
-    Status
-    <strong>DEMO</strong>
-  </div>
+  <div class="stat">Requests<strong id="count">0</strong></div>
+  <div class="stat">RAM Plans<strong>5</strong></div>
+  <div class="stat">Status<strong>DEMO</strong></div>
 </div>
 
 <section class="card">
@@ -192,11 +172,9 @@ button:disabled {
   <p>Server Management — Coming Soon</p>
   <p>Billing Management — Coming Soon</p>
 </section>
-
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 const SUPABASE_URL =
 "https://jjvpxarmuhqpagkiumso.supabase.co";
@@ -210,6 +188,17 @@ const supabaseClient = supabase.createClient(
 );
 
 let currentUser = null;
+
+async function logout() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert("Logout failed: " + error.message);
+    return;
+  }
+
+  window.location.replace("login.html");
+}
 
 async function checkOwner() {
   const { data, error } =
@@ -245,7 +234,6 @@ async function checkOwner() {
 
 async function loadRequests() {
   const container = document.getElementById("servers");
-
   container.textContent = "Loading...";
 
   const { data, error } = await supabaseClient
@@ -260,7 +248,6 @@ async function loadRequests() {
   }
 
   document.getElementById("count").textContent = data.length;
-
   container.textContent = "";
 
   if (data.length === 0) {
@@ -280,7 +267,7 @@ async function loadRequests() {
 
     const version = document.createElement("p");
     version.textContent =
-      "Minecraft: " + request.minecraft_version;
+      "Minecraft: " + (request.minecraft_version || "Not specified");
 
     const status = document.createElement("p");
     status.className = "status";
@@ -325,26 +312,30 @@ async function createServer() {
   button.disabled = true;
   message.textContent = "Saving request...";
 
-  const { error } = await supabaseClient
-    .from("server_requests")
-    .insert({
-      player_name: currentUser.email || "Owner",
-      server_name: name,
-      ram_plan: ram,
-      minecraft_version: version
-    });
+  try {
+    const { error } = await supabaseClient
+      .from("server_requests")
+      .insert({
+        player_name: currentUser.email || "Owner",
+        server_name: name,
+        ram_plan: ram,
+        minecraft_version: version
+      });
 
-  button.disabled = false;
+    if (error) {
+      message.textContent = "Error: " + error.message;
+      return;
+    }
 
-  if (error) {
-    message.textContent = "Error: " + error.message;
-    return;
+    message.textContent = "Request saved successfully!";
+    document.getElementById("serverName").value = "";
+
+    await loadRequests();
+  } catch (error) {
+    message.textContent = "Unexpected error: " + error.message;
+  } finally {
+    button.disabled = false;
   }
-
-  message.textContent = "Request saved successfully!";
-  document.getElementById("serverName").value = "";
-
-  await loadRequests();
 }
 
 async function updateStatus(requestId, newStatus) {
@@ -364,6 +355,5 @@ async function updateStatus(requestId, newStatus) {
 
 checkOwner();
 </script>
-
 </body>
 </html>
